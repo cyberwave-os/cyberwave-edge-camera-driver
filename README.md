@@ -225,7 +225,7 @@ Injected by `cyberwave-edge-core` at runtime:
 | `CYBERWAVE_API_KEY`               | API token                                                                                      |
 | `CYBERWAVE_TWIN_UUID`             | UUID of the camera twin to stream to                                                           |
 | `CYBERWAVE_TWIN_JSON_FILE`        | Path to the twin JSON file (auto-expanded into `CYBERWAVE_METADATA_*` vars by `entrypoint.sh`) |
-| `CYBERWAVE_METADATA_VIDEO_DEVICE` | Capture source — device index, `/dev/video*`, RTSP/HTTP URL, or RealSense serial. See [Video source formats](#video-source-cyberwave_metadata_video_device). |
+| `CYBERWAVE_METADATA_VIDEO_DEVICE` | Capture source — device index, `/dev/video*`, RTSP/HTTP URL. RealSense serials belong in `serial_number`. See [Video source formats](#video-source-cyberwave_metadata_video_device). |
 | `CYBERWAVE_FRAME_ENCODING`        | `raw` (default) for numpy arrays via SHM, or `jpeg` for JPEG-encoded frames (lower bandwidth)  |
 | `CYBERWAVE_FRAME_JPEG_QUALITY`    | JPEG quality 1-100 when encoding is `jpeg` (default: `90`)                                     |
 | `CYBERWAVE_DETECTION_OVERLAYS`    | `true` (default) to draw YOLO bounding boxes from the `detections/*` Zenoh channel on the WebRTC stream. Set to `false` to disable. Ignored on depth cameras. |
@@ -400,3 +400,21 @@ Contributions are welcome. Please open an issue for bugs or feature requests, an
 - Documentation: https://docs.cyberwave.com
 - Community (Discord): https://discord.gg/dfGhNrawyF
 - Issues: https://github.com/cyberwave-os/cyberwave-edge-camera-driver/issues
+
+### Shared camera metadata convention
+
+`metadata.serial_number` identifies the physical camera (always a string).
+`metadata.video_device` locates its source; its format depends on the selected driver:
+
+| Driver | `video_device` |
+| --- | --- |
+| Generic camera driver | USB index/path, RTSP URL or HTTP stream URL |
+| RealSense | Optional; select the physical camera with `serial_number` |
+| GenICam GigE Vision | `genicam://<IPv4>`, e.g. `genicam://192.168.10.20`, plus `serial_number` |
+| GenICam USB3 Vision | Optional `genicam://<id>`; otherwise `serial_number` |
+| FLIR AX8 dedicated driver | The camera's address or its `rtsp://` URL; the driver builds its own RTSP URL and HTTP control endpoint |
+
+Do not store a separate `metadata.ip_address` for cameras. A generic video reader cannot
+infer an RTSP path or acquire GigE Vision from a bare IP: a network camera's
+`video_device` names the protocol (`rtsp://`, `genicam://`), except for the AX8, whose
+dedicated driver knows it.
