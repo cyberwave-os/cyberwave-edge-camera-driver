@@ -39,6 +39,9 @@ dependencies = [
     # apt's V4L2-enabled python3-opencv. [zenoh] is required for the same-host
     # frame bus (CYB-1998).
     "cyberwave[camera,zenoh]>=0.7.2",
+    # Published SDK releases can resolve 51.0.0 or 51.0.1, which stall aiortc DTLS handshakes.
+    # Drop once the required SDK release carries this cap itself.
+    "cryptography<51",
     # NumPy 1.x for binary compatibility with Debian's ``python3-opencv``
     # 4.6.0, which is the cv2 binding we install via apt (see Dockerfile).
     # Without this cap, pip resolves the SDK's ``numpy>=1.26`` to the latest
