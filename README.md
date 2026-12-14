@@ -414,7 +414,8 @@ Contributions are welcome. Please open an issue for bugs or feature requests, an
 | GenICam USB3 Vision | Optional `genicam://<id>`; otherwise `serial_number` |
 | FLIR AX8 dedicated driver | The camera's address or its `rtsp://` URL; the driver builds its own RTSP URL and HTTP control endpoint |
 
-Do not store a separate `metadata.ip_address` for cameras. A generic video reader cannot
+Do not store a separate `metadata.ip_address` as a camera's video source (a control
+endpoint, such as a VISCA camera's, is that driver's own setting). A generic video reader cannot
 infer an RTSP path or acquire GigE Vision from a bare IP: a network camera's
 `video_device` names the protocol (`rtsp://`, `genicam://`), except for the AX8, whose
 dedicated driver knows it.
