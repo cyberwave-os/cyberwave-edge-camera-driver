@@ -16,7 +16,7 @@ trap cleanup_sdk_context EXIT
 mkdir -p "$SDK_CONTEXT_DIR"
 if [ -f "$SDK_SOURCE_DIR/pyproject.toml" ]; then
   echo "[INFO] Bundling in-tree SDK into sdk-local/ for Docker build"
-  cp -r "$SDK_SOURCE_DIR/." "$SDK_CONTEXT_DIR/"
+  bash "$REPO_ROOT/cyberwave-sdks/stage-python-sdk.sh" "$SDK_CONTEXT_DIR"
 else
   echo "[WARN] SDK not found at $SDK_SOURCE_DIR; using sdk-local/.gitkeep only"
 fi

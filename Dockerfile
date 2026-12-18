@@ -105,7 +105,7 @@ COPY sdk-local /tmp/sdk-local
 # remains available with the V4L2 backend required by USB cameras.
 RUN --mount=type=cache,target=/root/.cache/pip \
     if [ -f "/tmp/sdk-local/pyproject.toml" ]; then \
-        pip install "/tmp/sdk-local[camera,zenoh]"; \
+        pip install /tmp/sdk-local/contracts "/tmp/sdk-local[camera,zenoh]"; \
     fi && \
     pip install . && \
     pip uninstall -y opencv-python opencv-python-headless

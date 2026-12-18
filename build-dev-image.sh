@@ -18,7 +18,7 @@ trap cleanup EXIT
 mkdir -p "$SDK_CONTEXT_DIR"
 if [ -f "$SDK_SOURCE_DIR/pyproject.toml" ]; then
   echo "[INFO] Bundling in-tree SDK into sdk-local/"
-  cp -r "$SDK_SOURCE_DIR/." "$SDK_CONTEXT_DIR/"
+  bash "$REPO_ROOT/cyberwave-sdks/stage-python-sdk.sh" "$SDK_CONTEXT_DIR"
 else
   echo "[WARN] SDK not found — build uses PyPI cyberwave only"
 fi
